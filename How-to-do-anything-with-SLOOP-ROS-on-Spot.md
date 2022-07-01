@@ -7,8 +7,11 @@
     2. Move the saved map (a directory) to `rbd_spot_perception/maps/bosdyn`
 
 
-2. Follow "Project Spot GraphNav Map Point Cloud to 2D Grid Map" below. The grid map will be published and interpretable by the SLOOP ROS agent.
+2. Follow "Project Spot GraphNav Map Point Cloud to 2D Grid Map" below. The grid map will be published and interpretable by the SLOOP ROS agent. In short:
+   
+   1. `roslaunch rbd_spot_perception graphnav_map_publisher_with_waypoints.launch map_name:=<map_name>`
 
+   2. View with rviz: `roslaunch rbd_spot_perception view_graphnav_point_cloud.launch`
 
 ## Project Spot GraphNav Map Point Cloud to 2D Grid Map
 
