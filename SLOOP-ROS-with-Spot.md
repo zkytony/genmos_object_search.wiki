@@ -1,3 +1,10 @@
+## Collect a Grid Map
+
+1. First, collect the GraphNav map point cloud. Read [this](https://github.com/zkytony/robotdev/blob/kaiyu/sloop_ros/spot/docs/Functions/GraphNav_Mapping.md#create-a-map).
+
+2. Follow "Project Spot GraphNav Map Point Cloud to 2D Grid Map" below. The grid map will be published and interpretable by the SLOOP ROS agent.
+
+
 ## Project Spot GraphNav Map Point Cloud to 2D Grid Map
 
 To do this:
