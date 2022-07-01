@@ -1,6 +1,11 @@
 ## Collect a Grid Map
 
-1. First, collect the GraphNav map point cloud. Read [this](https://github.com/zkytony/robotdev/blob/kaiyu/sloop_ros/spot/docs/Functions/GraphNav_Mapping.md#create-a-map).
+1. First, collect the GraphNav map point cloud. Read [this](https://github.com/zkytony/robotdev/blob/kaiyu/sloop_ros/spot/docs/Functions/GraphNav_Mapping.md#create-a-map). In short:
+   
+    1. Run the `recording_command_line` script. Drive the robot around to create a map. Be sure to run loop closure and anchoring optimization.
+
+    2. Move the saved map (a directory) to `rbd_spot_perception/maps/bosdyn`
+
 
 2. Follow "Project Spot GraphNav Map Point Cloud to 2D Grid Map" below. The grid map will be published and interpretable by the SLOOP ROS agent.
 
