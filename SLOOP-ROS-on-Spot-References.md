@@ -35,6 +35,12 @@ To do this:
    rosrun sloop_ros spot_graphnav_cloud_to_grid_map.py --name lab121
    ```
 
+## Design
+
+![image](https://user-images.githubusercontent.com/7720184/177798502-ee77b65a-bdd5-44a8-9709-0de4c2084d7d.png)
+
+
+
 ## Appendix 1: Convenient aliases
 ```bash
 alias gnavmap='cd ~/repo/robotdev/spot/spot-sdk/python/examples/graph_nav_command_line'
