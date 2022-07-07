@@ -1,3 +1,9 @@
+## Running a test
+Run launch file:
+```
+roslaunch sloop_ros sloop_mos_spot.launch map_name:=<map_name>
+```
+
 ## Collect a Grid Map
 
 1. First, collect the GraphNav map point cloud. Read [this](https://github.com/zkytony/robotdev/blob/kaiyu/sloop_ros/spot/docs/Functions/GraphNav_Mapping.md#create-a-map). In short:
