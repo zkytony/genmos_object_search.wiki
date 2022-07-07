@@ -4,6 +4,9 @@ Run launch file:
 roslaunch sloop_ros sloop_mos_spot.launch map_name:=<map_name>
 ```
 
+For example: `roslaunch launch/sloop_mos_spot.launch map_name:=lab121_no_lidar4`
+
+
 ## Collect a Grid Map
 
 1. First, collect the GraphNav map point cloud. Read [this](https://github.com/zkytony/robotdev/blob/kaiyu/sloop_ros/spot/docs/Functions/GraphNav_Mapping.md#create-a-map). In short:
