@@ -1,12 +1,3 @@
-## Running a test
-Run launch file:
-```
-roslaunch sloop_ros sloop_mos_spot.launch map_name:=<map_name>
-```
-
-For example: `roslaunch launch/sloop_mos_spot.launch map_name:=lab121_no_lidar4`
-
-
 ## Collect a Grid Map
 
 1. First, collect the GraphNav map point cloud. Read [this](https://github.com/zkytony/robotdev/blob/kaiyu/sloop_ros/spot/docs/Functions/GraphNav_Mapping.md#create-a-map). In short:
@@ -40,7 +31,32 @@ To do this:
 
 ## Design
 
-![image](https://user-images.githubusercontent.com/7720184/177798502-ee77b65a-bdd5-44a8-9709-0de4c2084d7d.png)
+https://docs.google.com/drawings/d/1wXBYtJ_emuAk6oG9unDihdRS1yhv0n7dAdzsh0TUyGc/edit?usp=sharing
+
+## Running a test
+First, run launch file:
+```
+roslaunch sloop_ros sloop_mos_spot.launch map_name:=<map_name>
+```
+For example: `roslaunch launch/sloop_mos_spot.launch map_name:=lab121_no_lidar4`
+
+Once running, you should see a pygame window popped up showing the current belief state.
+
+Then, run spot action executor:
+```
+rosrun sloop_ros spot_action_executor.py
+```
+
+Now, you should see a plan actionlib service:
+```
+$ rosactions list
+/run_sloop_mos_spot/plan
+```
+Now, you can trigger the plan service by sending a goal (of type sloop_ros/PlanNextStepActionGoal):
+```
+$ rostopic pub /run_sloop_mos_spot/plan/goal sloop_ros/PlanNextStepActionGoal [TAB completion...]
+```
+TAB-completion is your friend.
 
 
 
