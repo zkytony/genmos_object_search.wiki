@@ -1,4 +1,7 @@
-## Collect a Grid Map
+The following documentation is for using Spot in a new environment. If you are
+using it in an existing environment, extrapolate.
+
+## Step 1: Collect a Grid Map
 
 1. First, collect the GraphNav map point cloud. Read [this](https://github.com/zkytony/robotdev/blob/kaiyu/sloop_ros/spot/docs/Functions/GraphNav_Mapping.md#create-a-map). In short:
    
@@ -6,30 +9,33 @@
 
     2. Move the saved map (a directory) to `rbd_spot_perception/maps/bosdyn`
 
+   **Tip:** one-liner: `rosrun rbd_spot_perception /graphnav_mapper.sh <map_name>`
 
-2. Follow "Project Spot GraphNav Map Point Cloud to 2D Grid Map" below. The grid map will be published and interpretable by the SLOOP ROS agent. In short:
+
+2. Verify map works. Follow "Project Spot GraphNav Map Point Cloud to 2D Grid Map" below. The grid map will be published and interpretable by the SLOOP ROS agent. In short:
    
    1. `roslaunch rbd_spot_perception graphnav_map_publisher_with_localization.launch map_name:=<map_name>`
 
    2. View with rviz: `roslaunch rbd_spot_perception view_graphnav_point_cloud.launch`
 
-## Project Spot GraphNav Map Point Cloud to 2D Grid Map
+## Step 2: Project Spot GraphNav Map Point Cloud to 2D Grid Map
 
 To do this:
 
 1. Publish the point cloud and waypoints
     ```
-    roslaunch rbd_spot_perception graphnav_map_publisher_with_waypoints.launch map_name:=lab121_no_lidar
+    roslaunch rbd_spot_perception graphnav_map_publisher_with_localization.launch map_name:=<map_name>
     ```
-    Feel free to use a different map.
 
 2. Run the grid map projection and publish script:
 
    ```
-   rosrun sloop_ros spot_graphnav_cloud_to_grid_map.py --name lab121
+   rosrun sloop_ros spot_graphnav_cloud_to_grid_map.py --name lab121 --grid-size 0.4 --layout-cut 0.1
    ```
+   `grid-size` sets the grid map resolution. `layout-cut` sets how much obstacles to leave on the map: the lower, the more (i.e. more conservative in terms of navigation safety).
 
-## Design
+
+## Appendix: Design
 
 https://docs.google.com/drawings/d/1wXBYtJ_emuAk6oG9unDihdRS1yhv0n7dAdzsh0TUyGc/edit?usp=sharing
 
@@ -60,7 +66,7 @@ TAB-completion is your friend.
 
 
 
-## Appendix 1: Convenient aliases
+## Appendix: Convenient aliases
 ```bash
 alias gnavmap='cd ~/repo/robotdev/spot/spot-sdk/python/examples/graph_nav_command_line'
 alias viewmap='python ~/repo/robotdev/spot/spot-sdk/python/examples/graph_nav_view_map/view_map.py'
