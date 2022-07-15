@@ -40,7 +40,10 @@ following in a new terminal:
 ```
 roslaunch sloop_ros sloop_mos_spot_landmark_recorder.launch map_name:=<map_name>
 ```
-
+To save the map, you must publish a message to
+```
+rostopic pub /spot_record_landmarks/done std_msgs/String "data: ''"
+```
 
 ## Appendix: Design
 
