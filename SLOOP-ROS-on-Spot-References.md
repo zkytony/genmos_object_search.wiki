@@ -34,6 +34,13 @@ To do this:
    ```
    `grid-size` sets the grid map resolution. `layout-cut` sets how much obstacles to leave on the map: the lower, the more (i.e. more conservative in terms of navigation safety).
 
+## Step 3: Record Landmarks Through Object Detection
+Note that this step is not consecutive from the previous step. You can just run the 
+following in a new terminal:
+```
+roslaunch sloop_ros sloop_mos_spot_landmark_recorder.launch map_name:=<map_name>
+```
+
 
 ## Appendix: Design
 
