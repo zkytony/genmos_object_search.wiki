@@ -66,6 +66,8 @@ Now, open three tabs. Run the following three commands, in order.
    roslaunch sloop_ros sloop_mos_spot_automate_task.launch
    ```
 
+You can run `rosrun rqt_image_view rqt_image_view` to see the visualized belief.
+
 Also, you may want to monitor the temperature of your CPU by running the command below. The CPU might get really hot and the computer would shutdown. Watch out. 
 ```
 watch -n 1 -x sensors
