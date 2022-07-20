@@ -45,6 +45,20 @@ To save the map, you must publish a message to
 rostopic pub /spot_record_landmarks/done std_msgs/String "data: ''"
 ```
 
+## Step 4: Run Object Search System
+
+First, create a configuration file. Refer to [this wiki](https://github.com/zkytony/sloop_ros/wiki/SLOOP-ROS-Example-Configuration-File) for an example. You would most likely copy the example configuration file and make some small changes such as map name, parameters, and adding objects.
+
+Now, open three tabs. Run the following three commands, in order.
+
+1. Launch the SLOOP ROS bridge (maintains belief, performs planning)
+   ```
+   ```
+
+Also, you may want to monitor the temperature of your CPU. It might get really hot and the computer would shutdown. Watch out.
+```
+```
+
 ## Appendix: Design
 
 https://docs.google.com/drawings/d/1wXBYtJ_emuAk6oG9unDihdRS1yhv0n7dAdzsh0TUyGc/edit?usp=sharing
@@ -73,7 +87,6 @@ Now, you can trigger the plan service by sending a goal (of type sloop_ros/PlanN
 $ rostopic pub /run_sloop_mos_spot/plan/goal sloop_ros/PlanNextStepActionGoal [TAB completion...]
 ```
 TAB-completion is your friend.
-
 
 
 ## Appendix: Convenient aliases
