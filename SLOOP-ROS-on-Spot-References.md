@@ -51,12 +51,24 @@ First, create a configuration file. Refer to [this wiki](https://github.com/zkyt
 
 Now, open three tabs. Run the following three commands, in order.
 
-1. Launch the SLOOP ROS bridge (maintains belief, performs planning)
+1. Launch the SLOOP ROS bridge (maintains belief, performs planning, broadcasts task status, broadcasts planned action)
    ```
+   roslaunch sloop_ros sloop_mos_spot.launch map_name:=<map_name>
    ```
 
-Also, you may want to monitor the temperature of your CPU. It might get really hot and the computer would shutdown. Watch out.
+2. Launch the action executor (executes actions on the robot)
+   ```
+   roslaunch sloop_ros sloop_mos_spot_action_executor.launch
+   ```
+
+3. Launch the task automator (monitors task progress, sends planning requests)
+   ```
+   roslaunch sloop_ros sloop_mos_spot_automate_task.launch
+   ```
+
+Also, you may want to monitor the temperature of your CPU by running the command below. The CPU might get really hot and the computer would shutdown. Watch out. 
 ```
+watch -n 1 -x sensors
 ```
 
 ## Appendix: Design
