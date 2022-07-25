@@ -1,3 +1,4 @@
+# Set up the phoenix-r1 repository
 1. Create a dedicated virtualenv
 
    ```
@@ -19,3 +20,10 @@
    pip install distro
    pip install catkin-tools
    ```
+
+# Set up the phoenix-r1 docker container
+Log in with your gitlab SITCORE credentials.
+```shell
+docker login registry.gitlab.sitcore.net:443
+docker pull registry.gitlab.sitcore.net:443/aimm/phoenix-r1/noetic/devel:master
+```
