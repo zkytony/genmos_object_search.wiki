@@ -237,12 +237,11 @@ exit
 ```
 
 ---
-## Opt-In Capabilities
+## Opt-In To Unity Based Simulator Capability
 
-Opt-in capabilities can be layered into the phoenix workspace. Go to
-the README for each capability for more details. Note that some of the opt-ins may expect the
+Opt-in capabilities can be layered into the phoenix workspace. Note that some of the opt-ins may expect the
 user to have `catkin-tools` installed. This is not strictly speaking necessary, and all calls
-to `catkin locate` can be replaced with hardcoded paths to packages.
+to `catkin locate` can be replaced with hardcoded paths to packages. For our work we will opt in to unity capability.
 
 We use `vcstool` to manage these opt-ins. Before proceeding, install it via the following:
 
@@ -267,15 +266,82 @@ To check whether your opt-in repositories are up-to-date run:
 ./build-tools/check_optins.sh
 ```
 
-Package | README
-------- | ------
-ARL Unity ROS (Recommended) | [README](src/simulation/unity/README.md)
-Perception Models | [README](src/perception/models/README.md)
-GVSC RTK | [README](src/transition/rtk/README.md)
-Experiment-specific Packages | [README](src/launch-files/experiment_optins/README.md)
+## Installing Unity-based simulator
+
+Note that although this script relies on `catkin locate` to find package paths, `catkin-tools` is not a required dependency.
+You can replace all calls to `$(catkin locate PACKAGE)` with the full path to the package.
+
+## Installation
+``` bash
+# Clone opt-in repositories
+
+vcs import -w 1 --repos --input $(catkin locate phoenix_unity_optin)/unity_packages.yaml $(catkin locate phoenix_unity_optin)/..
+# The cloning process may take some time
+```
+
+## SSH Installation
+
+If you have git SSH keys set up you can use an alternative yaml package.
+```bash
+vcs import --repos --input $(catkin locate phoenix_unity_optin)/ssh_unity_packages.yaml $(catkin locate phoenix_unity_optin)/..
+```
+
+## Build Packages
+
+Build the packages in your environment, if you are running Phoenix in a docker make sure to launch the docker container (`catkin-docker run`) before proceeding.
+
+```bash
+# Ignore packages unused in Phoenix
+touch $(catkin locate arl_unity_ros_air)/CATKIN_IGNORE
+touch $(catkin locate arl_unity_ros_px4)/CATKIN_IGNORE
+
+# Build necessary packages
+catkin build phoenix_unity_launch perception_unity_launch arl_unity_ros_ground arl_unity_simulator
+
+# Source rebuilt workspace and run
+source $(catkin config | grep "Install Space:" | awk '{print $4;}')/setup.bash
+
+phxlaunch phoenix_unity_launch experiment.xlaunch
+```
+
+# Additional Information (Things not necessarily needed)
+
+## Repository for connections between Unity and Phoenix
+
+The default rcta_unity.launch will launch the Unity simulator with a Husky robot in it and connect it to rviz.
+
+### Warthog
+You can launch the simulator with a Warthog using:
+```bash
+phxlaunch phoenix_unity_launch experiment.xlaunch launch_unity:=true environment:=lejeune_emout
+```
+
+### Adjustable Arguments
+
+#### Environment
+The ARL Unity simulator package comes with two included environments.
+- `flooded_grounds`: This is the default environment that will load on launch.
+- `overpasscity`: This environment consists of a small road network with cars, buildings, and obstructions.
+    It is located at `$(find arl_unity_ros)/config/overpasscity.yaml`
+- `lejeune_emout`: EMOUT site at Lejeune
+
+### Conversions
+Currently only the Object Detection sensor requires conversions between Unity and Phoenix.
+The required node is already included when running the main `sim.xlaunch` of `phoenix_unity_launch` (which the example `experiment.xlaunch` builds on) if object detection is enabled, but if running a custom setup, it can be launched with this roslaunch snippet:
+```xml
+  <group ns="$(arg name)">
+    <node pkg="phoenix_unity_launch" type="object_detections_conversion_node" name="object_detection_conversion"/>
+  </group>
+```
+or by manually launching with
+```bash
+rosrun phoenix_unity_launch object_detections_conversion_node
+```
+
+
 
 ---
-## Git Hooks
+## Git Hooks (Personally Didn't Need)
 
 Phoenix repository Git Hooks can be installed to check for updates in the Changelog. They are installed using:
 
