@@ -1,4 +1,4 @@
-# Step by Step guide to run ARL Unity Simulator and Send a navigation goal
+# Setup ARL Docker Container
 
 This is the ROS 1.0 release of the Army Research Laboratory's Autonomy Stack (Phoenix). This document is designed to get someone up and running via Docker. But before that you need the access to the  [repository](https://gitlab.sitcore.net/aimm/phoenix-r1/) to up an run this whole thing
 
@@ -235,9 +235,11 @@ roslaunch mybag.launch
 # When desired, exit docker
 exit
 ```
+It should open a rviz terminal and will look like below image -
+![RVIZ Window](https://user-images.githubusercontent.com/13461833/189371459-c1cbe34c-8076-4130-8165-6184bfafac75.png)
 
 ---
-## Opt-In To Unity Based Simulator Capability
+# Opt-In To Unity Based Simulator Capability
 
 Opt-in capabilities can be layered into the phoenix workspace. Note that some of the opt-ins may expect the
 user to have `catkin-tools` installed. This is not strictly speaking necessary, and all calls
@@ -286,7 +288,7 @@ If you have git SSH keys set up you can use an alternative yaml package.
 vcs import --repos --input $(catkin locate phoenix_unity_optin)/ssh_unity_packages.yaml $(catkin locate phoenix_unity_optin)/..
 ```
 
-## Build Packages
+## Build Packages and Run the System
 
 Build the packages in your environment, if you are running Phoenix in a docker make sure to launch the docker container (`catkin-docker run`) before proceeding.
 
@@ -301,8 +303,13 @@ catkin build phoenix_unity_launch perception_unity_launch arl_unity_ros_ground a
 # Source rebuilt workspace and run
 source $(catkin config | grep "Install Space:" | awk '{print $4;}')/setup.bash
 
+# Run ARL with in Unity 
 phxlaunch phoenix_unity_launch experiment.xlaunch
 ```
+If everything works correctly it will run Unity simulation and should look like this - 
+![ARL with Unity Simulator](https://user-images.githubusercontent.com/13461833/189371830-06bfb872-084d-4f7b-84a9-b53cc20e7d90.png)
+
+
 
 # Additional Information (Things not necessarily needed)
 
