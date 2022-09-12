@@ -309,6 +309,9 @@ phxlaunch phoenix_unity_launch experiment.xlaunch
 If everything works correctly it will run Unity simulation and should look like this - 
 ![ARL with Unity Simulator](https://user-images.githubusercontent.com/13461833/189371830-06bfb872-084d-4f7b-84a9-b53cc20e7d90.png)
 
+# Send navigation goal 
+
+For this you need to first download the necessary [scripts](https://github.com/zkytony/sloop_object_search/tree/arl_object_search/arl_object_search) from the arl_object_search branch located in zktony/sloop_object_search repository.
 
 
 # Additional Information (Things not necessarily needed)
