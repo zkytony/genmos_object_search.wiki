@@ -1,4 +1,8 @@
-In this wiki, we go through an example set of configurations. These configurations are from the integration of GenMOS with Viam on UR5e (done in December, 2022).  The configurations come from this file [viam/config/ur5_exp1_viamlab.py](./viam/config/ur5_exp1_viamlab.py). 
+In this wiki, we go through an example set of configurations. 
+
+These configurations are from the integration of GenMOS with Viam on UR5e (done in December, 2022).  The configurations below come from this file [viam/config/ur5_exp1_viamlab.py](./viam/config/ur5_exp1_viamlab.py).
+
+Also check out the configurations for Spot (e.g. [spot_exp1_local_lab121.py](./ros/config/experiments/spot_exp1_local_lab121.py)) and MOVO (e.g. [movo_exp1_scili8_living_room.py](./ros/config/experiments/movo_exp1_scili8_living_room.py)) as additional examples. 
 
 ## Top-level Configuration
 ```python
@@ -90,9 +94,9 @@ LOCAL_TOPO = {'num_nodes': 10,
               'sep': 0.3,
               'debug': False,
               'resample_thres': 0.4,
-              # the 3D box within which samples of viewpoint positions will be drawn.
+              # The 3D box within which samples of viewpoint positions will be drawn.
               # This is useful for an eye-in-hand robot arm to specify a reachable
-              # volume by its end-effector.
+              # volume by its end-effector. 
               'sample_space': {
                   "center_x": -0.05,
                   "center_y": -0.4,
@@ -114,4 +118,22 @@ LOCAL_TOPO = {'num_nodes': 10,
               #                'floor_cut': 0.15,
               #                'brush_size': 0.2,
               #                'inflation': 0.5}}
+```
+
+## LOCAL REACHABLE
+Parameters related to defining the reachable space by the robot's camera
+```
+LOCAL_REACHABLE = {"min_height": 1.2,
+                   #"max_height": 1.3}  # the maximum height here is determined by the sample_space defined in LOCAL_TOPO above.
+```
+
+## LOCAL_PLANNER_CONFIG
+Parameters used for the POMDP planner.
+```
+LOCAL_PLANNER_CONFIG = {"planner": "pomdp_py.POUCT",
+                        "planner_params": {
+                            "exploration_const": 1000,
+                            "max_depth": 6,
+                            "num_sims": 400,
+                            "show_progress": True}}
 ```
