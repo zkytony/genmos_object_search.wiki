@@ -58,7 +58,7 @@ LOCAL_BELIEF = {"visible_volume_params": {"num_rays": 150,
 
 ## SEARCH_REGION_3D
 These parameters are used to configure the 3D search region:
-```
+```python
 SEARCH_REGION_3D = {"res": 0.08,
                     "octree_size": 32,
                     "region_size_x": 2.5,
@@ -73,7 +73,7 @@ SEARCH_REGION_3D = {"res": 0.08,
 
 ## GRIPPER_CAMERA
 Defines the geometry of the gripper camera's FOV (a viewing frustm).
-```
+```python
 GRIPPER_CAMERA = {'name': 'gripper_camera',
                   'params': {'fov': 45,
                              'far': 1.3,
@@ -84,12 +84,12 @@ GRIPPER_CAMERA = {'name': 'gripper_camera',
 
 ## LOCAL_ACTION
 Configuration for local search action space
-```
+```python
 LOCAL_ACTION = {'topo': LOCAL_TOPO,
                 'policy': {'cost_scaling_factor': 1.0}}
 ```
 Parameters for topological graph-based viewpoint action space
-```
+```python
 LOCAL_TOPO = {'num_nodes': 10,
               'sep': 0.3,
               'debug': False,
@@ -122,14 +122,14 @@ LOCAL_TOPO = {'num_nodes': 10,
 
 ## LOCAL REACHABLE
 Parameters related to defining the reachable space by the robot's camera
-```
+```python
 LOCAL_REACHABLE = {"min_height": 1.2,
                    #"max_height": 1.3}  # the maximum height here is determined by the sample_space defined in LOCAL_TOPO above.
 ```
 
 ## LOCAL_PLANNER_CONFIG
-Parameters used for the POMDP planner.
-```
+Parameters used by the POMDP planner.
+```python
 LOCAL_PLANNER_CONFIG = {"planner": "pomdp_py.POUCT",
                         "planner_params": {
                             "exploration_const": 1000,
