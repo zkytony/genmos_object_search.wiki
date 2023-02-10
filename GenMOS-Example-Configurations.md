@@ -43,6 +43,27 @@ For clarity and organization, we define the following dictionaries somewhere els
 
 We provide their values in the following sections. 
 
+## Define Objects
+Target objects, specified in `"targets"`, should be a list of object names that is a subset of all objects in `"objects"`.
+
+One could specify the configuration of objects as follows:
+```python
+OBJECTS = {
+    'Cup': {'class': 'cup',
+            'transition': {'class': 'genmos_object_search.oopomdp.StaticObjectTransitionModel'},
+            'color': [0.67, 0.61, 0.15, 0.8],
+            'viz_type': 'cube'}
+}
+
+def make_objects(*objects):
+    result = {}
+    for obj in objects:
+        result[obj] = OBJECTS[obj]
+    return result
+```
+The output of `make_objects` is a dictionary mapping from object name (e.g. 'Cup') to a dictionary. This function may be convenient if
+you have a large `OBJECTS` dictionary and you only want to use a subset of them in the search task.
+
 ## LOCAL_BELIEF
 These parameters are used when initializing and updating the belief for local search. 
 ```python
