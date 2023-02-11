@@ -30,7 +30,7 @@ as this will help others too.
 
 P.S. Things worked before (in Providence and in New York) :)  
 
-## Paper 
+## Paper Reference
  I am still working on the camera-ready of the paper. For now, you can check out chapter 5 of my thesis for the latest writing about this project.
 
 https://kaiyuzheng.me/documents/papers/dissertation.pdf (6.7MB)
