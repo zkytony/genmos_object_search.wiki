@@ -23,12 +23,14 @@ For 3. please follow the steps in this release note: https://github.com/zkytony/
 For 4. please follow the steps here: https://github.com/zkytony/genmos_object_search/wiki/GenMOS-ROS-on-Spot-References.
    There are also steps in the comments of this script, which is the 'entry point': https://github.com/zkytony/genmos_object_search/blob/main/ros/scripts/run_search.py
 
+##  Report an Issue
 In the likely event of a question or an issue, please don't hesitate and open an issue on github
 https://github.com/zkytony/genmos_object_search/issues
 as this will help others too.
 
+P.S. Things worked before (in Providence and in New York) :)  
+
+## Paper 
  I am still working on the camera-ready of the paper. For now, you can check out chapter 5 of my thesis for the latest writing about this project.
 
 https://kaiyuzheng.me/documents/papers/dissertation.pdf (6.7MB)
-
-P.S. Things worked before (in Providence and in New York) :)  
