@@ -16,7 +16,7 @@ For 1. please follow the steps here: https://github.com/zkytony/robotdev/tree/ma
 For 2. please follow the steps here: https://github.com/zkytony/genmos_object_search/tree/main/ros
    (you are essentially adding the GenMOS ROS package to Spot's ROS workspace via a symbolic link)
 
-For 3. please follow the steps in this release note: https://github.com/zkytony/genmos_object_search/releases/tag/v0.5.0-genmos
+For 3. please follow the steps in this release note: https://github.com/zkytony/genmos_object_search/releases/tag/v0.5.1-genmos
    (essentially, you need to make sure 'https://test_simple_sim_env_local_search_3d.py/' works;
     As you will see, running this system requires multiple terminals. A tip is to use GNU screen or some other terminal multiplexer.) 
 
