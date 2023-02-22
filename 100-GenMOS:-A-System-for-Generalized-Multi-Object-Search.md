@@ -3,9 +3,11 @@ To get started,
 2. go to 'genmos_object_search' and run `pip install -e .` to install the package
 3. go to 'genmos_object_search/tests/genmos_object_search/pytests', and run `pytest`. It should pass.
 
-If this works for you, then great - you have the core, robot-indepdent package for object search working.
+If this works for you, then great - you have the core, robot-indepdent package for object search working. The genmos_object_search package _is_ GenMOS: it includes the POMDP and the gRPC implementations.
 
 To use GenMOS with Spot, the steps are generally:
+
+0. Follow the three steps above to install the `genmos_object_search` package. 
 
 1. Set up [robotdev](https://github.com/zkytony/robotdev) for Spot development.
 
@@ -13,10 +15,7 @@ To use GenMOS with Spot, the steps are generally:
 
 2. Set up GenMOS within robotdev for Spot.
 
-   - First, please follow the steps here to install the `genmos_object_search` package: https://github.com/zkytony/genmos_object_search/tree/main/genmos_object_search
-This package _is_ GenMOS: it includes the POMDP and the gRPC implementations.      
-
-   - Next, please follow the steps here to build the GenMOS ROS package: https://github.com/zkytony/genmos_object_search/tree/main/ros
+   - Please follow the steps here to build the GenMOS ROS package: https://github.com/zkytony/genmos_object_search/tree/main/ros
    (you are essentially adding the GenMOS ROS package to Spot's ROS workspace via a symbolic link)
 
 
