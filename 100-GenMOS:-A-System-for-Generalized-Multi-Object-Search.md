@@ -27,7 +27,7 @@ To use GenMOS with Spot, the steps are generally:
 
 4. Try things out on the real Spot robot.
 
-   - Please follow the steps here: https://github.com/zkytony/genmos_object_search/wiki/GenMOS-ROS-on-Spot-References.
+   - Please follow the steps here: https://github.com/zkytony/genmos_object_search/wiki/180-GenMOS-ROS-on-Spot-References.
    There are also steps in the comments of this script, which is the 'entry point': https://github.com/zkytony/genmos_object_search/blob/main/ros/scripts/run_search.py
 
 ##  Report an Issue
