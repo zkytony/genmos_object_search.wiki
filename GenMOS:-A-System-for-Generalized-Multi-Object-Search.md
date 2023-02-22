@@ -6,21 +6,29 @@ To get started,
 If this works for you, then great - you have the core, robot-indepdent package for object search working.
 
 To use GenMOS with Spot, the steps are generally:
-1. set up [robotdev](https://github.com/zkytony/robotdev) for Spot development.
-2. set up GenMOS within robotdev for Spot.
-3. verify that the test in simulation works.
-4. try things out on the real Spot robot.
 
-For 1. please follow the steps here: https://github.com/zkytony/robotdev/tree/master/spot
+1. Set up [robotdev](https://github.com/zkytony/robotdev) for Spot development.
 
-For 2. please follow the steps here: https://github.com/zkytony/genmos_object_search/tree/main/ros
+   - Please follow the steps here: https://github.com/zkytony/robotdev/tree/master/spot 
+
+2. Set up GenMOS within robotdev for Spot.
+
+   - First, please follow the steps here to install the `genmos_object_search` package: https://github.com/zkytony/genmos_object_search/tree/main/genmos_object_search
+This package _is_ GenMOS: it includes the POMDP and the gRPC implementations.      
+
+   - Next, please follow the steps here to build the GenMOS ROS package: https://github.com/zkytony/genmos_object_search/tree/main/ros
    (you are essentially adding the GenMOS ROS package to Spot's ROS workspace via a symbolic link)
 
-For 3. please follow the steps in this release note: https://github.com/zkytony/genmos_object_search/releases/tag/v0.5.1-genmos
+
+3. Verify that the test in simulation works.
+
+   - Please follow the steps in this release note: https://github.com/zkytony/genmos_object_search/releases/tag/v0.5.1-genmos
    (essentially, you need to make sure 'https://test_simple_sim_env_local_search_3d.py/' works;
     As you will see, running this system requires multiple terminals. A tip is to use GNU screen or some other terminal multiplexer.) 
 
-For 4. please follow the steps here: https://github.com/zkytony/genmos_object_search/wiki/GenMOS-ROS-on-Spot-References.
+4. Try things out on the real Spot robot.
+
+   - Please follow the steps here: https://github.com/zkytony/genmos_object_search/wiki/GenMOS-ROS-on-Spot-References.
    There are also steps in the comments of this script, which is the 'entry point': https://github.com/zkytony/genmos_object_search/blob/main/ros/scripts/run_search.py
 
 ##  Report an Issue
