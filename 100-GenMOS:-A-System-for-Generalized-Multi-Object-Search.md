@@ -1,6 +1,7 @@
 To get started,
 1. clone the repo.
 2. go to 'genmos_object_search' and run `pip install -e .` to install the package
+3. build protos: `pip install grpcio grpcio-tools`. Then, go to `genmos_object_search/src` and run `source build_proto.sh`.
 3. go to 'genmos_object_search/tests/genmos_object_search/pytests', and run `pytest`. It should pass.
 
 If this works for you, then great - you have the core, robot-indepdent package for object search working. The genmos_object_search package _is_ GenMOS: it includes the POMDP and the gRPC implementations.
