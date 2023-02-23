@@ -16,8 +16,8 @@ To use GenMOS with Spot, the steps are generally:
 
 2. Set up GenMOS within robotdev for Spot.
 
-   - Please follow the steps here to build the GenMOS ROS package: https://github.com/zkytony/genmos_object_search/tree/main/ros
-   (you are essentially adding the GenMOS ROS package to Spot's ROS workspace via a symbolic link)
+   - Please follow the steps [here to build the GenMOS ROS package](https://github.com/zkytony/genmos_object_search/tree/main/ros#example-ros-package-that-uses-genmos_object_search).
+   You are essentially adding the GenMOS ROS package to Spot's ROS workspace via a symbolic link.
 
 
 3. Verify that the test in simulation works.
