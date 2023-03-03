@@ -13,3 +13,5 @@
 * `prior_from_occupancy` (bool): If True, initializes octree belief based on occupancy in search region.
 
 * `occupancy_height_thres` (float): the height above which occupancy is considered. For example, we may want to ignore the points for the floor but keep the points for the table as occupancy.
+
+* `occupancy_blow_up_res` (int): how big of a voxel should we blow up a ground-level occupied voxel to? 1 means no blow-up. The values should be 1, 2, 4, ...
