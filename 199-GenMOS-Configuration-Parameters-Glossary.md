@@ -7,3 +7,9 @@
 * `center_q{x|y|z}` (float): world-frame coordinates (in meters) of the search region's center orientation.
 
 * `region_size_{x|y|z}` (float): length (in meters) of a box that encapsulates the search region.
+
+# Octree Belief Initialization Parameters
+
+* `prior_from_occupancy` (bool): If True, initializes octree belief based on occupancy in search region.
+
+* `occupancy_height_thres` (float): the height above which occupancy is considered. For example, we may want to ignore the points for the floor but keep the points for the table as occupancy.
