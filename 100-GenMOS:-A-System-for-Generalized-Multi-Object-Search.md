@@ -1,5 +1,7 @@
 ![system](https://github.com/zkytony/genmos_object_search/raw/main/docs/system.png)
 
+Refer to [**101: How GenMOS Works in a Nutshell**](https://github.com/zkytony/genmos_object_search/wiki/101:-How-GenMOS-Works-in-a-Nutshell) for a more thorough introduction of how GenMOS works.
+
 # Getting Started
 To get started,
 1. clone the repo.
