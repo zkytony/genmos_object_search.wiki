@@ -12,7 +12,7 @@ Here, we briefly explain how GenMOS works at a high-level, followed by a concret
 
 (A) Initialization: the client sends to the server (1) configurations of the search agent, (2) initial point cloud of the 3D search region.  Upon receiving the configurations and point cloud, the server (1) instantiates POMDP agent for the upcoming search task, and (2) builds an octree occupancy map (similar to OctoMap) based on the point cloud that is used to simulate occlusion in the search region.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8050e40e-95f9-4c93-9db8-136651425a3d/Untitled.png)
+![Untitled](https://github.com/zkytony/genmos_object_search/raw/main/docs/system.png)
 
 (B) Task Runtime: The system architecture diagram above shows what happens in this phase.  Iteratively, at each decision step, 
 
