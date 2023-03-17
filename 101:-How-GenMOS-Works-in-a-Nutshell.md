@@ -19,7 +19,7 @@ Here, we briefly explain how GenMOS works at a high-level, followed by a concret
 - the client (1) requests an action to be planned by the server, (2) executes the action on the physical robot, and (3) sends to the server object detection results and point cloud from the robot’s perception module to update the server’s belief state and model of the search region.
 - The server can be viewed as a virtual POMDP agent. It maintains four things: Octree occupancy map, octree belief, robot pose, and a view position graph.  Conceptually, these four things make up the POMDP agent’s **“belief state”** $b_t$ which is used by a planner, such as POUCT. The **planner** outputs an action, which is either a 6D viewpoint to move to, or a FIND action which means the agent *wants* to declare certain objects to be found.
 
-As you can see, the GenMOS server handles the search task logic. In fact, it has its own coordinate system of the search space (a discretized 3D grid).  The GenMOS client acts as a “bridge” between a specific real robot platform and the server.  Since GenMOS is a gRPC system, it provides [[a set of client API calls](https://www.notion.so/Middleware-Independent-Code-Examples-e944c371d8d14e169efd5860c164a7e3)](https://www.notion.so/Middleware-Independent-Code-Examples-e944c371d8d14e169efd5860c164a7e3), which makes it easier to perform gRPC requests to the server.
+As you can see, the GenMOS server handles the search task logic. In fact, it has its own coordinate system of the search space (a discretized 3D grid).  The GenMOS client acts as a “bridge” between a specific real robot platform and the server.  Since GenMOS is a gRPC system, it provides a set of client API calls, which makes it easier to perform gRPC requests to the server.
 
 So to deploy GenMOS to any particular robot platform, one just needs a GenMOS client that *wraps* around the **********middleware********** of the robot. This client handles reading & processing raw sensor data, as well as how to execute a planned action such as moving to a particular viewpoint.  Below are links to two example clients written for ROS and Viam:
 
@@ -29,6 +29,12 @@ So to deploy GenMOS to any particular robot platform, one just needs a GenMOS cl
 As illustrated in the example below, the way to write a GenMOS client for different middlewares is *****highly similar,***** making it easy to integrate GenMOS to a new middleware.
 
 ******************************************[Example]******************************************  I will mainly describe (A) how GenMOS is integrated with ROS (or any other middleware), and (B) how that enabled a Spot to perform object search.   I will interleave how this procedure is adaptable to Viam or other middleware.
+
+Before we dive in, let’s clarify what a user (someone who wants to make their robot search) needs to do. There are two types of users:
+
+- User Type 1: The user’s robot uses a middleware (e.g. ROS) that we (developers) have developed a client for. Then all they need to do is to build a set of launch files (for the robot system, search task, action execution, etc).
+
+- User Type 2: The user has a new middleware we have not covered, then they need to write this `genmos_<middleware>.py` script which contains the client-side logic to drive the task forward. See `run` function below that implements this iterative process of task execution, which is quite robot-agnostic. Arguably, this task logic could be put inside the server. The benefit of driving the task progress on the client side is to give the particular robot more freedom in how it wants to proceed, and I subconsciously treated the server as a “planning server” instead of “task server”.
 
 (A) GenMOS integration with ROS (or any other middleware).  As highlighted above, we will write a *******wrapper******* around ROS. This wrapper class, `GenMOSROS` ([[code](https://github.com/zkytony/genmos_object_search/blob/main/ros/src/genmos_ros/genmos_ros.py#L48)](https://github.com/zkytony/genmos_object_search/blob/main/ros/src/genmos_ros/genmos_ros.py#L48)) effectively creates a GenMOS client instance that makes GenMOS gRPC calls to take to the GenMOS server.  While running, `GenMOSROS` acts as a ROS node.
 
