@@ -37,17 +37,17 @@ To use GenMOS with Spot, the steps are generally:
    - Please follow the steps here: https://github.com/zkytony/genmos_object_search/wiki/180-GenMOS-ROS-on-Spot-References.
    There are also steps in the comments of this script, which is the 'entry point': https://github.com/zkytony/genmos_object_search/blob/main/ros/scripts/run_search.py
 
-## GenMOS + ROS2
+# GenMOS + ROS2
 There is a ROS2 package for GenMOS. To set it up, see: https://github.com/zkytony/genmos_object_search/tree/main/ros2 
 
-##  Report an Issue
+#  Report an Issue
 In the likely event of a question or an issue, please don't hesitate and open an issue on github
 https://github.com/zkytony/genmos_object_search/issues
 as this will help others too.
 
 P.S. Things worked before (in Providence and in New York) :)  
 
-## Paper Reference
+# Paper Reference
 [*A System for Generalized 3D Multi-Object Search*](https://kaiyuzheng.me/documents/papers/icra23-genmos.pdf).
 Kaiyu Zheng, Anirudha Paul, Stefanie Tellex. International Conference on Robotics and Automation (ICRA) 2023
 ```bibtex
