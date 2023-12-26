@@ -16,9 +16,9 @@ To use GenMOS with Spot, the steps are generally:
 
 0. Follow the three steps above to install the `genmos_object_search` package. 
 
-1. Set up [robotdev](https://github.com/zkytony/robotdev) for Spot development.
+1. Set up [robotdev](https://github.com/h2r/robotdev) for Spot development.
 
-   - Please follow the steps here: https://github.com/zkytony/robotdev/tree/master/spot 
+   - Please follow the steps here: https://github.com/h2r/robotdev/tree/master/spot 
 
 2. Set up GenMOS within robotdev for Spot.
 
